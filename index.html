@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Linux Terminal | Sadik Pathan</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #101820;
+    font-family: Consolas, monospace;
+    margin: 0;
+    padding: 30px;
+}
+
+.terminal {
+    max-width: 950px;
+    margin: auto;
+    background: #0c0c0c;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(0,255,0,0.15);
+}
+
+.terminal-header {
+    background: #292929;
+    padding: 12px 18px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+
+.terminal-title {
+    margin-left: 15px;
+    font-size: 14px;
+}
+
+.terminal-body {
+    padding: 20px;
+    height: 500px;
+    overflow-y: auto;
+    color: #00ff66;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.input-line {
+    display: flex;
+    align-items: center;
+}
+
+.prompt {
+    color: #00ff66;
+    white-space: nowrap;
+}
+
+#commandInput {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    flex: 1;
+    min-width: 0;
+}
+
+.output {
+    color: #ddd;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-bottom: 10px;
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 10px;
+    }
+
+    .terminal-body {
+        height: 400px;
+        padding: 12px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="terminal">
+
+    <div class="terminal-header">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+
+        <span class="terminal-title">
+            sadik@linux-lab:~
+        </span>
+    </div>
+
+    <div class="terminal-body" id="terminalBody">
+
+        <div class="output">
+Welcome to Sadik's Virtual Linux Terminal!
+
+This is an interactive Linux command simulator.
+
+Type 'help' to see available commands.
+        </div>
+
+        <div class="input-line">
+            <span class="prompt" id="prompt">sadik@linux-lab:~$&nbsp;</span>
+            <input
+                type="text"
+                id="commandInput"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Linux command"
+                autofocus
+            >
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const input = document.getElementById("commandInput");
+const terminalBody = document.getElementById("terminalBody");
+const inputLine = document.querySelector(".input-line");
+const prompt = document.getElementById("prompt");
+
+let currentDirectory = "/home/sadik";
+
+const homeDirectory = "/home/sadik";
+
+const files = {
+    "/home/sadik": ["projects", "documents", "README.txt"],
+    "/home/sadik/projects": ["ansible", "linux-scripts"],
+    "/home/sadik/documents": ["experience.txt"],
+    "/home/sadik/projects/ansible": ["health-check.yml"],
+    "/home/sadik/projects/linux-scripts": ["monitor.sh"]
+};
+
+const fileContents = {
+    "/home/sadik/README.txt":
+        "Welcome to Sadik's Linux Lab!\nExplore my Linux and automation projects.",
+
+    "/home/sadik/documents/experience.txt":
+        "Sadik Mehmood Pathan\nLead Engineer - HCLTech\nLinux Infrastructure Engineer",
+
+    "/home/sadik/projects/ansible/health-check.yml":
+        "---\n- name: Linux Health Check\n  hosts: all\n  tasks:\n    - name: Check uptime\n      command: uptime",
+
+    "/home/sadik/projects/linux-scripts/monitor.sh":
+        "#!/bin/bash\nuptime\nfree -h\ndf -h"
+};
+
+function resolvePath(path) {
+
+    if (!path || path === "~") {
+        return homeDirectory;
+    }
+
+    let fullPath = path.startsWith("/")
+        ? path
+        : currentDirectory + "/" + path;
+
+    const parts = [];
+
+    for (const part of fullPath.split("/")) {
+        if (part === "" || part === ".") continue;
+
+        if (part === "..") {
+            parts.pop();
+        } else {
+            parts.push(part);
+        }
+    }
+
+    return "/" + parts.join("/");
+}
+
+function displayPath() {
+    return currentDirectory.replace(homeDirectory, "~");
+}
+
+function addOutput(text) {
+
+    const output = document.createElement("div");
+    output.className = "output";
+    output.textContent = text;
+
+    terminalBody.insertBefore(output, inputLine);
+    terminalBody.scrollTop = terminalBody.scrollHeight;
+}
+
+function executeCommand(command) {
+
+    const args = command.trim().split(/\s+/);
+    const cmd = args[0];
+
+    switch(cmd) {
+
+        case "help":
+            return `Available Commands:
+
+whoami
+hostname
+pwd
+ls
+cd
+cat
+uname -a
+uptime
+free -h
+df -h
+lsblk
+ps aux
+systemctl status sshd
+date
+echo
+clear
+help`;
+
+        case "whoami":
+            return "sadik";
+
+        case "hostname":
+            return "linux-lab";
+
+        case "pwd":
+            return currentDirectory;
+
+        case "ls":
+            {
+                const path = resolvePath(args[1] || ".");
+                return files[path]
+                    ? files[path].join("    ")
+                    : "ls: cannot access directory";
+            }
+
+        case "cd":
+            {
+                const path = resolvePath(args[1] || "~");
+
+                if (files[path]) {
+                    currentDirectory = path;
+                    return "";
+                }
+
+                return "bash: cd: No such directory";
+            }
+
+        case "cat":
+            {
+                if (!args[1]) {
+                    return "cat: missing file operand";
+                }
+
+                const path = resolvePath(args[1]);
+
+                return Object.prototype.hasOwnProperty.call(fileContents, path)
+                    ? fileContents[path]
+                    : "cat: File not found";
+            }
+
+        case "uname":
+            return "Linux linux-lab 5.14.0-427.el9.x86_64 x86_64 GNU/Linux";
+
+        case "uptime":
+            return "15:42:10 up 12 days, 4:32, 1 user, load average: 0.12, 0.08, 0.05";
+
+        case "free":
+            return `               total       used       free
+Mem:            16Gi       4.2Gi      8.1Gi
+Swap:            4Gi          0B        4Gi`;
+
+        case "df":
+            return `Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        50G   18G   32G  36% /
+/dev/sdb1       100G   45G   55G  45% /data`;
+
+        case "lsblk":
+            return `NAME   SIZE TYPE MOUNTPOINT
+sda     60G disk
+├─sda1   1G part /boot
+└─sda2  50G part /
+sdb    100G disk
+└─sdb1 100G part /data`;
+
+        case "ps":
+            return `USER       PID  %CPU %MEM COMMAND
+root         1   0.0  0.1 systemd
+root       820   0.1  0.2 sshd
+sadik     1200   0.2  0.1 bash`;
+
+        case "systemctl":
+            if (args[1] === "status" && args[2] === "sshd") {
+                return `● sshd.service - OpenSSH server daemon
+Loaded: loaded
+Active: active (running)`;
+            }
+            return "Supported: systemctl status sshd";
+
+        case "date":
+            return new Date().toString();
+
+        case "echo":
+            return args.slice(1).join(" ");
+
+        case "clear":
+            document.querySelectorAll(
+                ".terminal-body > .output"
+            ).forEach(element => element.remove());
+
+            return "";
+
+        case "":
+            return "";
+
+        default:
+            return `bash: ${cmd}: command not found`;
+    }
+}
+
+input.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+
+        const command = input.value;
+
+        addOutput(
+            `sadik@linux-lab:${displayPath()}$ ${command}`
+        );
+
+        const result = executeCommand(command);
+
+        if (result) {
+            addOutput(result);
+        }
+
+        prompt.textContent =
+            `sadik@linux-lab:${displayPath()}$ `;
+
+        input.value = "";
+
+        terminalBody.scrollTop = terminalBody.scrollHeight;
+    }
+
+});
+
+terminalBody.addEventListener("click", function() {
+    input.focus();
+});
+
+</script>
+
+</body>
+</html>
