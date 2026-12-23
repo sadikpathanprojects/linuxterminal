@@ -4,65 +4,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Sadik Pathan | Interactive Portfolio Terminal</title>
+<title>Linux Terminal | Sadik Pathan</title>
 
 <style>
-:root {
-    --background: #101820;
-    --terminal: #0c0c0c;
-    --header: #292929;
-    --green: #00ff66;
-    --text: #dddddd;
-    --muted: #9aa5aa;
-    --border: #25362d;
-}
-
 * {
     box-sizing: border-box;
 }
 
 body {
-    background: var(--background);
+    background: #101820;
     font-family: Consolas, "Courier New", monospace;
     margin: 0;
     padding: 30px;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .terminal {
-    width: 100%;
-    max-width: 1050px;
-    background: var(--terminal);
-    border-radius: 12px;
+    max-width: 950px;
+    margin: auto;
+    background: #0c0c0c;
+    border-radius: 10px;
     overflow: hidden;
-    border: 1px solid #26372c;
-    box-shadow:
-        0 0 30px rgba(0, 255, 102, 0.12),
-        0 20px 60px rgba(0, 0, 0, 0.4);
-    animation: terminalAppear 0.7s ease-out;
-}
-
-@keyframes terminalAppear {
-    from {
-        opacity: 0;
-        transform: translateY(25px) scale(0.98);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
 }
 
 .terminal-header {
-    background: var(--header);
-    padding: 13px 18px;
+    background: #292929;
+    padding: 12px 18px;
     color: white;
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
 }
 
 .dot {
@@ -77,71 +48,44 @@ body {
 
 .terminal-title {
     margin-left: 15px;
-    font-size: 13px;
-    color: #ddd;
-}
-
-.terminal-status {
-    margin-left: auto;
-    color: var(--green);
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .terminal-body {
-    height: 580px;
+    padding: 20px;
+    height: 520px;
     overflow-y: auto;
-    padding: 24px;
-    color: var(--green);
+    color: #00ff66;
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.6;
     scrollbar-width: thin;
-    scrollbar-color: #315d3c transparent;
+    scrollbar-color: #555 #0c0c0c;
 }
 
 .output {
-    color: var(--text);
+    color: #ddd;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    margin-bottom: 14px;
-    animation: outputAppear 0.25s ease;
+    margin-bottom: 10px;
 }
 
-@keyframes outputAppear {
-    from {
-        opacity: 0;
-        transform: translateY(5px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.command-line {
+    color: #ddd;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
-.command-output {
-    color: var(--green);
-}
-
-.section-heading {
-    color: #00ff99;
-    font-weight: bold;
-}
-
-.highlight {
-    color: #ffd166;
-}
-
-.muted {
-    color: var(--muted);
+.command-prompt {
+    color: #00ff66;
 }
 
 .input-line {
     display: flex;
     align-items: center;
-    position: relative;
 }
 
 .prompt {
-    color: var(--green);
+    color: #00ff66;
     white-space: nowrap;
 }
 
@@ -154,122 +98,68 @@ body {
     font-size: 14px;
     flex: 1;
     min-width: 0;
-    caret-color: var(--green);
+    caret-color: #00ff66;
 }
 
-#commandInput:focus-visible {
-    outline: 1px solid var(--green);
-    outline-offset: 3px;
+#commandInput:focus {
+    outline: none;
 }
 
-.shortcuts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 15px 0 22px;
-}
-
-.shortcut {
-    background: #10251a;
-    border: 1px solid #245a37;
-    color: var(--green);
-    padding: 7px 11px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 12px;
-    transition: all 0.2s ease;
-}
-
-.shortcut:hover,
-.shortcut:focus-visible {
-    background: var(--green);
-    color: #07120a;
-    transform: translateY(-2px);
-    box-shadow: 0 0 12px rgba(0,255,102,0.25);
-}
-
-.suggestions {
-    display: none;
-    background: #14231a;
-    border: 1px solid #285b39;
-    border-radius: 6px;
-    margin: 8px 0;
-    padding: 5px;
-    max-width: 360px;
-}
-
-.suggestion {
-    display: block;
-    width: 100%;
-    background: transparent;
+.file-name {
     color: #ddd;
-    border: none;
-    text-align: left;
-    padding: 8px 10px;
-    cursor: pointer;
-    font-family: inherit;
 }
 
-.suggestion:hover,
-.suggestion:focus-visible {
-    background: #254e32;
-    color: var(--green);
+.directory-name {
+    color: #6caaff;
+    font-weight: bold;
 }
 
-.terminal-footer {
-    background: #151b18;
-    color: #82988a;
-    padding: 10px 18px;
-    font-size: 11px;
-    border-top: 1px solid #25362d;
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
+.pager {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: #0c0c0c;
+    color: #ddd;
+    padding: 20px;
+    overflow: hidden;
+    flex-direction: column;
 }
 
-@media (max-width: 600px) {
+.terminal-body {
+    position: relative;
+}
+
+.pager-content {
+    flex: 1;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.pager-status {
+    color: #111;
+    background: #ddd;
+    padding: 2px 6px;
+    margin-top: 10px;
+}
+
+@media(max-width:600px) {
     body {
         padding: 10px;
-        align-items: flex-start;
     }
 
     .terminal-body {
-        height: 70vh;
-        min-height: 420px;
-        padding: 15px;
+        height: 450px;
+        padding: 12px;
         font-size: 12px;
-    }
-
-    .terminal-title {
-        font-size: 11px;
-        margin-left: 6px;
-    }
-
-    .terminal-status {
-        font-size: 10px;
     }
 
     #commandInput {
         font-size: 12px;
     }
 
-    .shortcut {
-        font-size: 11px;
-        padding: 6px 9px;
-    }
-
-    .terminal-footer {
-        font-size: 10px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
+    .terminal-title {
+        font-size: 12px;
     }
 }
 </style>
@@ -285,25 +175,26 @@ body {
         <span class="dot green"></span>
 
         <span class="terminal-title">
-            sadik@portfolio:~
-        </span>
-
-        <span class="terminal-status">
-            ● ONLINE
+            sadik@linux-lab:~
         </span>
     </div>
 
     <div class="terminal-body" id="terminalBody">
 
-        <div id="outputContainer" aria-live="polite"></div>
+        <div id="outputArea">
 
-        <div class="shortcuts" id="shortcuts"></div>
+            <div class="output">Last login: <span id="loginTime"></span> on pts/0
+Welcome to Sadik Pathan's Linux Portfolio.
 
-        <div class="suggestions" id="suggestions"></div>
+Type 'ls' to explore the filesystem.
+Type 'help' for supported commands.</div>
 
-        <div class="input-line">
-            <span class="prompt">
-                sadik@portfolio:~$&nbsp;
+        </div>
+
+        <div class="input-line" id="inputLine">
+
+            <span class="prompt" id="prompt">
+                sadik@linux-lab:~$&nbsp;
             </span>
 
             <input
@@ -312,220 +203,436 @@ body {
                 autocomplete="off"
                 autocapitalize="off"
                 spellcheck="false"
-                aria-label="Portfolio command"
+                aria-label="Linux command"
+                autofocus
             >
+
         </div>
 
-    </div>
+        <div class="pager" id="pager">
+            <div class="pager-content" id="pagerContent"></div>
+            <div class="pager-status" id="pagerStatus"></div>
+        </div>
 
-    <div class="terminal-footer">
-        <span>Sadik Pathan | Interactive Portfolio</span>
-        <span>Type help to explore</span>
     </div>
 
 </div>
 
 <script>
 
-/* =========================================
-   PORTFOLIO INFORMATION
-   Edit your personal information here
-========================================= */
+/* ==========================================
+   TERMINAL CONFIGURATION
+========================================== */
 
-const portfolio = {
+const USERNAME = "sadik";
+const HOSTNAME = "linux-lab";
+const HOME = "/home/sadik";
 
-    name: "Sadik Mehmood Pathan",
+let currentDirectory = HOME;
 
-    title: "Infrastructure Engineer | Linux | Cloud | Automation",
+const input = document.getElementById("commandInput");
+const promptElement = document.getElementById("prompt");
+const terminalBody = document.getElementById("terminalBody");
+const outputArea = document.getElementById("outputArea");
 
-    location: "Pune, Maharashtra, India",
+const pager = document.getElementById("pager");
+const pagerContent = document.getElementById("pagerContent");
+const pagerStatus = document.getElementById("pagerStatus");
 
-    about: `I am an IT Infrastructure Engineer with over 5 years
-of experience in enterprise infrastructure support,
-Linux administration, troubleshooting, virtualization,
-cloud technologies, and automation.
+document.getElementById("loginTime").textContent =
+    new Date().toLocaleString();
 
-I specialize in managing enterprise Linux environments,
-resolving complex infrastructure issues, improving
-operational efficiency, and automating repetitive tasks.
+const history = [];
+let historyIndex = 0;
+let savedInput = "";
 
-My professional interests include Linux engineering,
-Ansible automation, infrastructure monitoring,
-cloud platforms, and continuous technical learning.`,
-
-    experience: `HCLTech
-----------------------------------------
-Role     : Lead Engineer
-Duration : November 2024 - Present
-
-Key Responsibilities:
-• Enterprise Linux infrastructure administration
-• Production incident troubleshooting
-• Server provisioning and lifecycle management
-• Linux performance and health monitoring
-• Filesystem, LVM, NFS, and CIFS management
-• Authentication and access troubleshooting
-• Infrastructure automation using Ansible and Bash
-• VMware, Nutanix, and cloud infrastructure support
-
-Environment:
-2500+ Linux servers supported
-
-
-Tata Consultancy Services (TCS)
-----------------------------------------
-Role     : System Engineer
-Duration : July 2021 - November 2024
-
-Key Responsibilities:
-• Linux and Windows infrastructure support
-• Enterprise server administration
-• Incident and problem management
-• Server troubleshooting and maintenance
-• Virtualization and infrastructure operations
-• Storage and filesystem administration
-• Operating system troubleshooting
-
-Environment:
-200+ Linux servers
-3000+ Windows servers`,
-
-    skills: `OPERATING SYSTEMS
-----------------------------------------
-• Red Hat Enterprise Linux (RHEL)
-• Rocky Linux
-• Enterprise Linux Administration
-• Windows Server
-
-AUTOMATION & SCRIPTING
-----------------------------------------
-• Ansible
-• Bash Shell Scripting
-• Puppet
-• Infrastructure Automation
-
-VIRTUALIZATION & CLOUD
-----------------------------------------
-• VMware
-• Nutanix
-• Oracle Cloud Infrastructure (OCI)
-• Oracle VM (OVM)
-
-STORAGE & FILESYSTEMS
-----------------------------------------
-• LVM
-• NFS
-• CIFS / SMB
-• Filesystem Troubleshooting
-• Disk and Storage Management
-
-INFRASTRUCTURE OPERATIONS
-----------------------------------------
-• Production Incident Management
-• Server Provisioning
-• Performance Monitoring
-• Linux Authentication
-• SSSD / VASD
-• Patch Management
-• Docker
-• Commvault`,
-
-    projects: `01. Linux Infrastructure Health Check
-----------------------------------------
-Technology: Ansible, Linux
-
-Automated checks for:
-• CPU utilization
-• Memory utilization
-• Filesystem usage
-• Server uptime
-• System health
+const commands = [
+    "ls",
+    "cd",
+    "pwd",
+    "cat",
+    "less",
+    "tree",
+    "grep",
+    "find",
+    "clear",
+    "history",
+    "whoami",
+    "hostname",
+    "help",
+    "echo"
+];
 
 
-02. Linux Health Check Web Dashboard
-----------------------------------------
-Technology: Python, Flask, Ansible
+/* ==========================================
+   VIRTUAL FILESYSTEM
+========================================== */
 
-A web-based project for launching Linux
-server health checks through a simple
-user interface.
+const filesystem = {
 
+    "/": {
+        type: "directory"
+    },
 
-03. Linux Automation Projects
-----------------------------------------
-Technology: Ansible, Bash
+    "/home": {
+        type: "directory"
+    },
 
-Automation concepts and scripts for:
-• Infrastructure monitoring
-• Server health reporting
-• Disk utilization analysis
-• Operational troubleshooting
+    "/home/sadik": {
+        type: "directory"
+    },
 
+    "/home/sadik/experience": {
+        type: "directory"
+    },
 
-04. Interactive Portfolio Terminal
-----------------------------------------
-Technology: HTML, CSS, JavaScript
+    "/home/sadik/projects": {
+        type: "directory"
+    },
 
-A browser-based interactive terminal
-that allows visitors to explore my
-professional experience and skills.
+    "/home/sadik/projects/automation": {
+        type: "directory"
+    },
 
+    "/home/sadik/projects/web": {
+        type: "directory"
+    },
 
-05. Personal Expense Tracker
-----------------------------------------
-Technology: HTML, CSS, JavaScript
+    "/home/sadik/README.txt": {
+        type: "file",
+        content: `SADIK MEHMOOD PATHAN
+====================
 
-Features:
-• Expense categories
-• Add, edit, and delete entries
-• Text file import/export
-• Category-based spending charts`,
+Infrastructure Engineer
+Linux | Cloud | Virtualization | Automation
 
-    awards: `AWARDS & RECOGNITION
-----------------------------------------
+Location: Pune, Maharashtra, India
 
-🏆 Star Performer Award
-   Recognition for professional performance
-   and contributions.
+Welcome to my Linux portfolio.
 
-🏅 Additional Professional Recognitions
-   [Add your remaining award names here]
+This filesystem contains information about
+my professional experience, technical skills,
+projects, awards, and achievements.
 
-----------------------------------------
-Recognitions reflect my commitment to
-technical excellence, teamwork, and
-continuous improvement.`,
+Available directories and files:
 
-    certifications: `PROFESSIONAL CERTIFICATIONS
-----------------------------------------
+about.txt
+experience/
+skills.txt
+projects/
+awards.txt
+certifications.txt
+education.txt
+contact.txt
 
-[Add your verified certifications here]
+Use standard Linux commands to explore.
 
-Example format:
+Examples:
 
-Certification Name:
+ls
+ls -l
+cat about.txt
+cd experience
+ls
+cat hcltech.txt
+cd ..
+tree
+`
+    },
+
+    "/home/sadik/about.txt": {
+        type: "file",
+        content: `NAME
+    Sadik Mehmood Pathan
+
+PROFESSION
+    Infrastructure Engineer
+
+LOCATION
+    Pune, Maharashtra, India
+
+PROFILE
+    IT Infrastructure Engineer with over
+    5 years of experience in enterprise
+    infrastructure administration.
+
+    Experienced in Linux administration,
+    production troubleshooting, server
+    provisioning, virtualization, cloud
+    platforms, and automation.
+
+TECHNICAL INTERESTS
+    Linux Engineering
+    Infrastructure Automation
+    Ansible
+    Bash Scripting
+    Cloud Technologies
+    Infrastructure Monitoring
+`
+    },
+
+    "/home/sadik/experience/hcltech.txt": {
+        type: "file",
+        content: `COMPANY
+    HCLTech
+
+DESIGNATION
+    Lead Engineer
+
+DURATION
+    November 2024 - Present
+
+RESPONSIBILITIES
+    Linux infrastructure administration
+    Production incident troubleshooting
+    Server provisioning and maintenance
+    Linux performance monitoring
+    Filesystem and LVM administration
+    NFS and CIFS troubleshooting
+    Authentication troubleshooting
+    Ansible automation
+    Infrastructure operations
+
+TECHNOLOGIES
+    RHEL
+    Rocky Linux
+    VMware
+    Nutanix
+    Ansible
+    Bash
+    Puppet
+    OCI
+
+ENVIRONMENT
+    2500+ Linux servers supported
+`
+    },
+
+    "/home/sadik/experience/tcs.txt": {
+        type: "file",
+        content: `COMPANY
+    Tata Consultancy Services (TCS)
+
+DESIGNATION
+    System Engineer
+
+DURATION
+    July 2021 - November 2024
+
+RESPONSIBILITIES
+    Enterprise Linux administration
+    Windows infrastructure support
+    Production incident management
+    Server lifecycle management
+    Filesystem administration
+    Storage troubleshooting
+    Virtualization support
+    Infrastructure monitoring
+
+ENVIRONMENT
+    200+ Linux servers supported
+    3000+ Windows servers supported
+`
+    },
+
+    "/home/sadik/skills.txt": {
+        type: "file",
+        content: `TECHNICAL SKILLS
+================
+
+OPERATING SYSTEMS
+    Red Hat Enterprise Linux
+    Rocky Linux
+    Windows Server
+
+AUTOMATION
+    Ansible
+    Bash Shell Scripting
+    Puppet
+
+VIRTUALIZATION
+    VMware
+    Nutanix
+    Oracle VM
+
+CLOUD
+    Oracle Cloud Infrastructure
+
+STORAGE
+    LVM
+    NFS
+    CIFS / SMB
+
+AUTHENTICATION
+    SSSD
+    VASD
+
+OTHER TECHNOLOGIES
+    Docker
+    Commvault
+
+OPERATIONS
+    Incident Management
+    Server Provisioning
+    Performance Troubleshooting
+    Patch Management
+    Infrastructure Monitoring
+`
+    },
+
+    "/home/sadik/projects/automation/ansible-healthcheck.txt": {
+        type: "file",
+        content: `PROJECT
+    Linux Infrastructure Health Check
+
+TECHNOLOGY
+    Ansible
+
+DESCRIPTION
+    Automated Linux server health checks.
+
+FEATURES
+    CPU utilization checks
+    Memory utilization checks
+    Filesystem usage checks
+    System uptime
+    Server health reporting
+`
+    },
+
+    "/home/sadik/projects/automation/disk-analysis.txt": {
+        type: "file",
+        content: `PROJECT
+    Linux Disk Space Analysis
+
+TECHNOLOGY
+    Ansible and Bash
+
+DESCRIPTION
+    Automation project for investigating
+    Linux filesystem utilization.
+
+FEATURES
+    Filesystem utilization checks
+    Large file identification
+    Disk usage reporting
+    Troubleshooting support
+`
+    },
+
+    "/home/sadik/projects/web/health-dashboard.txt": {
+        type: "file",
+        content: `PROJECT
+    Linux Health Check Web Dashboard
+
+TECHNOLOGY
+    Python
+    Flask
+    Ansible
+
+DESCRIPTION
+    Web-based interface for initiating
+    Linux server health checks.
+
+FEATURES
+    Server input
+    Ansible integration
+    Health check execution
+    Result display
+`
+    },
+
+    "/home/sadik/projects/web/expense-tracker.txt": {
+        type: "file",
+        content: `PROJECT
+    Personal Expense Tracker
+
+TECHNOLOGY
+    HTML
+    CSS
+    JavaScript
+
+FEATURES
+    Add expenses
+    Edit expenses
+    Delete expenses
+    Expense categories
+    Text file import/export
+    Category spending charts
+`
+    },
+
+    "/home/sadik/projects/web/portfolio-terminal.txt": {
+        type: "file",
+        content: `PROJECT
+    Interactive Linux Portfolio Terminal
+
+TECHNOLOGY
+    HTML
+    CSS
+    JavaScript
+
+DESCRIPTION
+    Browser-based Linux terminal simulator
+    containing professional portfolio data.
+
+FEATURES
+    Virtual filesystem
+    Directory navigation
+    File reading
+    Command history
+    Tab completion
+    Linux-style commands
+`
+    },
+
+    "/home/sadik/awards.txt": {
+        type: "file",
+        content: `AWARDS AND RECOGNITION
+======================
+
+Star Performer Award
+
+Recognition for professional performance
+and contributions.
+
+Additional awards:
+[Add remaining verified awards here]
+`
+    },
+
+    "/home/sadik/certifications.txt": {
+        type: "file",
+        content: `CERTIFICATIONS
+==============
+
+[Add your certifications here]
+
+Suggested format:
+
+Certification:
 Issuing Organization:
 Year:
+`
+    },
 
-----------------------------------------
-Update this section with your actual
-certifications before publishing.`,
+    "/home/sadik/education.txt": {
+        type: "file",
+        content: `EDUCATION
+=========
 
-    education: `EDUCATION
-----------------------------------------
-
-[Add your educational qualification]
+[Add your educational details here]
 
 Degree:
-College / University:
+Institution:
 Graduation Year:
+`
+    },
 
-----------------------------------------
-Update this section with your actual
-educational details before publishing.`,
-
-    contact: `CONTACT INFORMATION
-----------------------------------------
+    "/home/sadik/contact.txt": {
+        type: "file",
+        content: `CONTACT
+=======
 
 Name:
 Sadik Mehmood Pathan
@@ -534,448 +641,913 @@ Location:
 Pune, Maharashtra, India
 
 Email:
-[Add your professional email]
+[Add your email]
 
 LinkedIn:
-[Add your LinkedIn profile URL]
+[Add your LinkedIn URL]
 
 GitHub:
-[Add your GitHub profile URL]
+[Add your GitHub URL]
+`
+    }
 
-----------------------------------------
-Let's connect and discuss Linux,
-infrastructure, cloud, and automation!`
 };
 
 
-/* =========================================
-   TERMINAL SETUP
-========================================= */
+/* ==========================================
+   PATH HANDLING
+========================================== */
 
-const input = document.getElementById("commandInput");
+function normalizePath(path) {
 
-const terminalBody =
-    document.getElementById("terminalBody");
+    if (!path || path === "~") {
+        return HOME;
+    }
 
-const outputContainer =
-    document.getElementById("outputContainer");
+    if (path.startsWith("~/")) {
+        path = HOME + path.slice(1);
+    }
 
-const suggestionsBox =
-    document.getElementById("suggestions");
+    let fullPath = path.startsWith("/")
+        ? path
+        : currentDirectory + "/" + path;
 
-const shortcutsContainer =
-    document.getElementById("shortcuts");
+    const parts = [];
 
-const commands = [
-    "about",
-    "experience",
-    "skills",
-    "projects",
-    "awards",
-    "certifications",
-    "education",
-    "contact",
-    "help",
-    "clear"
-];
+    for (const part of fullPath.split("/")) {
 
-const commandHistory = [];
+        if (!part || part === ".") {
+            continue;
+        }
 
-let historyIndex = 0;
+        if (part === "..") {
+            parts.pop();
+        } else {
+            parts.push(part);
+        }
+    }
 
-let booting = true;
-
-
-/* =========================================
-   OUTPUT FUNCTION
-========================================= */
-
-function addOutput(text, className = "") {
-
-    const output = document.createElement("div");
-
-    output.className = "output " + className;
-
-    output.textContent = text;
-
-    outputContainer.appendChild(output);
-
-    scrollToBottom();
+    return "/" + parts.join("/");
 }
 
-function scrollToBottom() {
+function displayPath() {
+
+    if (currentDirectory === HOME) {
+        return "~";
+    }
+
+    if (currentDirectory.startsWith(HOME + "/")) {
+        return "~" + currentDirectory.slice(HOME.length);
+    }
+
+    return currentDirectory;
+}
+
+function updatePrompt() {
+
+    promptElement.textContent =
+        `${USERNAME}@${HOSTNAME}:${displayPath()}$ `;
+
+}
+
+
+/* ==========================================
+   FILESYSTEM HELPERS
+========================================== */
+
+function exists(path) {
+    return Object.prototype.hasOwnProperty.call(
+        filesystem,
+        path
+    );
+}
+
+function isDirectory(path) {
+    return exists(path) &&
+        filesystem[path].type === "directory";
+}
+
+function isFile(path) {
+    return exists(path) &&
+        filesystem[path].type === "file";
+}
+
+function getChildren(path) {
+
+    const children = [];
+
+    for (const entry of Object.keys(filesystem)) {
+
+        if (entry === path) {
+            continue;
+        }
+
+        const parent = entry.substring(
+            0,
+            entry.lastIndexOf("/")
+        ) || "/";
+
+        if (parent === path) {
+            children.push(entry);
+        }
+    }
+
+    return children.sort((a, b) =>
+        a.localeCompare(b)
+    );
+}
+
+function basename(path) {
+
+    if (path === "/") {
+        return "/";
+    }
+
+    return path.split("/").pop();
+}
+
+
+/* ==========================================
+   OUTPUT
+========================================== */
+
+function print(text, className = "output") {
+
+    const element = document.createElement("div");
+
+    element.className = className;
+
+    element.textContent = text;
+
+    outputArea.appendChild(element);
+
+    scrollBottom();
+}
+
+function scrollBottom() {
     terminalBody.scrollTop = terminalBody.scrollHeight;
 }
 
+function printCommand(command) {
 
-/* =========================================
-   HELP COMMAND
-========================================= */
+    const line = document.createElement("div");
 
-function getHelp() {
+    line.className = "command-line";
 
-    return `AVAILABLE PORTFOLIO COMMANDS
-========================================
+    const prompt = document.createElement("span");
 
-about           About me
-experience      Professional work experience
-skills          Technical skills
-projects        Projects and automation
-awards          Awards and recognition
-certifications  Professional certifications
-education       Educational background
-contact         Contact information
-help            Show available commands
-clear           Clear terminal output
+    prompt.className = "command-prompt";
 
-========================================
+    prompt.textContent =
+        `${USERNAME}@${HOSTNAME}:${displayPath()}$ `;
 
-TIP:
-Click a command shortcut or type a
-command and press Enter.
+    const text = document.createElement("span");
 
-Use ↑ and ↓ for command history.
-Press Tab to autocomplete a command.`;
+    text.textContent = command;
+
+    line.appendChild(prompt);
+    line.appendChild(text);
+
+    outputArea.appendChild(line);
 }
 
 
-/* =========================================
+/* ==========================================
+   COMMAND PARSING
+========================================== */
+
+function parseCommand(command) {
+
+    const matches = command.match(
+        /(?:[^\s"']+|"[^"]*"|'[^']*')+/g
+    );
+
+    if (!matches) {
+        return [];
+    }
+
+    return matches.map(arg => {
+
+        if (
+            (arg.startsWith('"') && arg.endsWith('"')) ||
+            (arg.startsWith("'") && arg.endsWith("'"))
+        ) {
+            return arg.slice(1, -1);
+        }
+
+        return arg;
+    });
+}
+
+
+/* ==========================================
+   LS COMMAND
+========================================== */
+
+function commandLs(args) {
+
+    const longFormat = args.includes("-l") ||
+                       args.includes("-la") ||
+                       args.includes("-al");
+
+    const showAll = args.includes("-a") ||
+                    args.includes("-la") ||
+                    args.includes("-al");
+
+    const target = args.find(arg =>
+        !arg.startsWith("-")
+    ) || ".";
+
+    const path = normalizePath(target);
+
+    if (!exists(path)) {
+        return `ls: cannot access '${target}': No such file or directory`;
+    }
+
+    if (isFile(path)) {
+        return basename(path);
+    }
+
+    const children = getChildren(path);
+
+    const names = children.map(child => {
+
+        const name = basename(child);
+
+        return isDirectory(child)
+            ? name
+            : name;
+    });
+
+    if (showAll) {
+        names.unshift(".", "..");
+    }
+
+    if (!longFormat) {
+        return names.join("  ");
+    }
+
+    const lines = [];
+
+    lines.push(`total ${children.length}`);
+
+    for (const child of children) {
+
+        const directory = isDirectory(child);
+
+        const permissions = directory
+            ? "drwxr-xr-x"
+            : "-rw-r--r--";
+
+        const size = directory
+            ? 4096
+            : new TextEncoder().encode(
+                filesystem[child].content
+            ).length;
+
+        lines.push(
+            `${permissions} 1 sadik sadik ${String(size).padStart(6)} Dec 23 12:00 ${basename(child)}`
+        );
+    }
+
+    return lines.join("\n");
+}
+
+
+/* ==========================================
+   CD COMMAND
+========================================== */
+
+function commandCd(args) {
+
+    const target = args[0] || "~";
+
+    const path = normalizePath(target);
+
+    if (!exists(path)) {
+        return `bash: cd: ${target}: No such file or directory`;
+    }
+
+    if (!isDirectory(path)) {
+        return `bash: cd: ${target}: Not a directory`;
+    }
+
+    currentDirectory = path;
+
+    updatePrompt();
+
+    return "";
+}
+
+
+/* ==========================================
+   CAT COMMAND
+========================================== */
+
+function commandCat(args) {
+
+    if (args.length === 0) {
+        return "cat: missing file operand";
+    }
+
+    const results = [];
+
+    for (const target of args) {
+
+        const path = normalizePath(target);
+
+        if (!exists(path)) {
+            results.push(
+                `cat: ${target}: No such file or directory`
+            );
+            continue;
+        }
+
+        if (isDirectory(path)) {
+            results.push(
+                `cat: ${target}: Is a directory`
+            );
+            continue;
+        }
+
+        results.push(filesystem[path].content);
+    }
+
+    return results.join("\n");
+}
+
+
+/* ==========================================
+   TREE COMMAND
+========================================== */
+
+function commandTree(args) {
+
+    const target = args[0] || ".";
+
+    const path = normalizePath(target);
+
+    if (!exists(path)) {
+        return `${target} [error opening dir]`;
+    }
+
+    if (isFile(path)) {
+        return basename(path);
+    }
+
+    const lines = [target];
+
+    let directoryCount = 0;
+    let fileCount = 0;
+
+    function walk(directory, prefix) {
+
+        const children = getChildren(directory);
+
+        children.forEach((child, index) => {
+
+            const last = index === children.length - 1;
+
+            lines.push(
+                prefix +
+                (last ? "└── " : "├── ") +
+                basename(child)
+            );
+
+            if (isDirectory(child)) {
+
+                directoryCount++;
+
+                walk(
+                    child,
+                    prefix + (last ? "    " : "│   ")
+                );
+
+            } else {
+                fileCount++;
+            }
+        });
+    }
+
+    walk(path, "");
+
+    lines.push("");
+    lines.push(
+        `${directoryCount} directories, ${fileCount} files`
+    );
+
+    return lines.join("\n");
+}
+
+
+/* ==========================================
+   GREP COMMAND
+========================================== */
+
+function commandGrep(args) {
+
+    if (args.length < 2) {
+        return "Usage: grep PATTERN FILE";
+    }
+
+    const pattern = args[0];
+
+    const targets = args.slice(1);
+
+    const results = [];
+
+    for (const target of targets) {
+
+        const path = normalizePath(target);
+
+        if (!exists(path)) {
+            results.push(
+                `grep: ${target}: No such file or directory`
+            );
+            continue;
+        }
+
+        if (isDirectory(path)) {
+            results.push(
+                `grep: ${target}: Is a directory`
+            );
+            continue;
+        }
+
+        const lines = filesystem[path].content.split("\n");
+
+        const matches = lines.filter(line =>
+            line.includes(pattern)
+        );
+
+        for (const match of matches) {
+
+            results.push(
+                targets.length > 1
+                    ? `${target}:${match}`
+                    : match
+            );
+        }
+    }
+
+    return results.join("\n");
+}
+
+
+/* ==========================================
+   FIND COMMAND
+========================================== */
+
+function commandFind(args) {
+
+    let target = ".";
+    let namePattern = null;
+
+    if (args.length > 0 && args[0] !== "-name") {
+        target = args[0];
+    }
+
+    const nameIndex = args.indexOf("-name");
+
+    if (nameIndex !== -1) {
+        namePattern = args[nameIndex + 1];
+
+        if (!namePattern) {
+            return "find: missing argument to '-name'";
+        }
+    }
+
+    const path = normalizePath(target);
+
+    if (!exists(path)) {
+        return `find: '${target}': No such file or directory`;
+    }
+
+    const results = [];
+
+    function matchesName(name) {
+
+        if (!namePattern) {
+            return true;
+        }
+
+        const escaped = namePattern
+            .replace(/[.+?^${}()|[\]\\]/g, "\\$&")
+            .replace(/\*/g, ".*");
+
+        return new RegExp("^" + escaped + "$").test(name);
+    }
+
+    function walk(entry) {
+
+        if (matchesName(basename(entry))) {
+
+            const relative = entry === path
+                ? target
+                : target.replace(/\/$/, "") +
+                  entry.slice(path.length);
+
+            results.push(relative);
+        }
+
+        if (isDirectory(entry)) {
+
+            for (const child of getChildren(entry)) {
+                walk(child);
+            }
+        }
+    }
+
+    walk(path);
+
+    return results.join("\n");
+}
+
+
+/* ==========================================
+   LESS COMMAND
+========================================== */
+
+function commandLess(args) {
+
+    if (!args.length) {
+        return "less: missing filename";
+    }
+
+    const path = normalizePath(args[0]);
+
+    if (!exists(path)) {
+        return `${args[0]}: No such file or directory`;
+    }
+
+    if (isDirectory(path)) {
+        return `${args[0]}: Is a directory`;
+    }
+
+    pagerContent.textContent = filesystem[path].content;
+
+    pagerStatus.textContent =
+        `${args[0]}  (Press q to quit, ↑/↓ to scroll)`;
+
+    pager.style.display = "flex";
+
+    pagerContent.scrollTop = 0;
+
+    input.blur();
+
+    return "";
+}
+
+
+/* ==========================================
+   HELP COMMAND
+========================================== */
+
+function commandHelp() {
+
+    return `Supported commands:
+
+ls                  List directory contents
+ls -l               Long listing format
+ls -a               Show hidden entries
+cd DIRECTORY        Change directory
+cd ..               Go to parent directory
+cd ~                Go to home directory
+pwd                 Print working directory
+cat FILE            Display file contents
+less FILE           Read file contents
+tree                Display directory tree
+grep PATTERN FILE   Search file contents
+find PATH           Find files and directories
+find . -name "*.txt"
+history             Show command history
+whoami              Print current username
+hostname            Print hostname
+echo TEXT           Print text
+clear               Clear terminal
+help                Show this help
+
+Keyboard shortcuts:
+
+Up Arrow            Previous command
+Down Arrow          Next command
+Tab                 Complete command or path
+Ctrl + L            Clear terminal
+Ctrl + C            Cancel current input
+
+This is a browser-based Linux terminal
+simulation containing portfolio information.`;
+}
+
+
+/* ==========================================
    COMMAND EXECUTION
-========================================= */
+========================================== */
 
 function executeCommand(command) {
 
-    const cmd = command.trim().toLowerCase();
+    const args = parseCommand(command);
 
-    if (!cmd) {
-        return;
+    if (!args.length) {
+        return "";
     }
 
-    addOutput(
-        "sadik@portfolio:~$ " + command,
-        "command-output"
-    );
-
-    commandHistory.push(cmd);
-
-    historyIndex = commandHistory.length;
+    const cmd = args.shift();
 
     switch (cmd) {
 
-        case "about":
-            addOutput(portfolio.about);
-            break;
+        case "ls":
+            return commandLs(args);
 
-        case "experience":
-            addOutput(portfolio.experience);
-            break;
+        case "cd":
+            return commandCd(args);
 
-        case "skills":
-            addOutput(portfolio.skills);
-            break;
+        case "pwd":
+            return currentDirectory;
 
-        case "projects":
-            addOutput(portfolio.projects);
-            break;
+        case "cat":
+            return commandCat(args);
 
-        case "awards":
-            addOutput(portfolio.awards);
-            break;
+        case "less":
+            return commandLess(args);
 
-        case "certifications":
-            addOutput(portfolio.certifications);
-            break;
+        case "tree":
+            return commandTree(args);
 
-        case "education":
-            addOutput(portfolio.education);
-            break;
+        case "grep":
+            return commandGrep(args);
 
-        case "contact":
-            addOutput(portfolio.contact);
-            break;
+        case "find":
+            return commandFind(args);
 
-        case "help":
-            addOutput(getHelp());
-            break;
+        case "whoami":
+            return USERNAME;
+
+        case "hostname":
+            return HOSTNAME;
+
+        case "echo":
+            return args.join(" ");
+
+        case "history":
+            return history.map(
+                (command, index) =>
+                    `${String(index + 1).padStart(4)}  ${command}`
+            ).join("\n");
 
         case "clear":
-            outputContainer.innerHTML = "";
-            break;
+            outputArea.innerHTML = "";
+            return "";
+
+        case "help":
+            return commandHelp();
 
         default:
-            addOutput(
-                `Command not recognized: ${cmd}
-
-Type 'help' to see available
-portfolio commands.`
-            );
+            return `bash: ${cmd}: command not found`;
     }
-
-    input.value = "";
-
-    hideSuggestions();
-
-    scrollToBottom();
 }
 
 
-/* =========================================
-   COMMAND SHORTCUT BUTTONS
-========================================= */
+/* ==========================================
+   TAB AUTOCOMPLETE
+========================================== */
 
-function createShortcuts() {
+function autocomplete() {
 
-    const shortcutCommands = [
-        "about",
-        "experience",
-        "skills",
-        "projects",
-        "awards",
-        "certifications",
-        "education",
-        "contact",
-        "help",
-        "clear"
-    ];
+    const value = input.value;
 
-    shortcutCommands.forEach(command => {
+    const parts = value.split(/\s+/);
 
-        const button = document.createElement("button");
+    if (parts.length === 1) {
 
-        button.type = "button";
+        const matches = commands.filter(command =>
+            command.startsWith(parts[0])
+        );
 
-        button.className = "shortcut";
+        if (matches.length === 1) {
+            input.value = matches[0] + " ";
+        }
 
-        button.textContent = command;
-
-        button.addEventListener("click", () => {
-
-            if (booting) return;
-
-            executeCommand(command);
-
-            input.focus();
-        });
-
-        shortcutsContainer.appendChild(button);
-    });
-}
-
-
-/* =========================================
-   AUTOCOMPLETE SUGGESTIONS
-========================================= */
-
-function hideSuggestions() {
-    suggestionsBox.style.display = "none";
-    suggestionsBox.innerHTML = "";
-}
-
-function showSuggestions() {
-
-    if (booting) return;
-
-    const value = input.value.trim().toLowerCase();
-
-    suggestionsBox.innerHTML = "";
-
-    if (!value) {
-        hideSuggestions();
         return;
     }
 
-    const matches = commands.filter(command =>
-        command.startsWith(value) &&
-        command !== value
+    const last = parts[parts.length - 1];
+
+    const slashIndex = last.lastIndexOf("/");
+
+    const directoryPart = slashIndex >= 0
+        ? last.slice(0, slashIndex + 1)
+        : "";
+
+    const prefix = slashIndex >= 0
+        ? last.slice(slashIndex + 1)
+        : last;
+
+    const searchPath = normalizePath(
+        directoryPart || "."
     );
 
-    if (matches.length === 0) {
-        hideSuggestions();
+    if (!isDirectory(searchPath)) {
         return;
     }
 
-    matches.forEach(command => {
+    const matches = getChildren(searchPath).filter(path =>
+        basename(path).startsWith(prefix)
+    );
 
-        const button = document.createElement("button");
+    if (matches.length === 1) {
 
-        button.type = "button";
+        const match = matches[0];
 
-        button.className = "suggestion";
+        parts[parts.length - 1] =
+            directoryPart +
+            basename(match) +
+            (isDirectory(match) ? "/" : " ");
 
-        button.textContent = command;
-
-        button.addEventListener("click", () => {
-
-            input.value = command;
-
-            hideSuggestions();
-
-            input.focus();
-        });
-
-        suggestionsBox.appendChild(button);
-    });
-
-    suggestionsBox.style.display = "block";
+        input.value = parts.join(" ");
+    }
 }
 
 
-/* =========================================
+/* ==========================================
    KEYBOARD EVENTS
-========================================= */
-
-input.addEventListener("input", showSuggestions);
+========================================== */
 
 input.addEventListener("keydown", function(event) {
-
-    if (booting) {
-        event.preventDefault();
-        return;
-    }
 
     if (event.key === "Enter") {
 
         event.preventDefault();
 
-        executeCommand(input.value);
+        const command = input.value;
 
+        printCommand(command);
+
+        if (command.trim()) {
+
+            history.push(command);
+
+            historyIndex = history.length;
+        }
+
+        const result = executeCommand(command);
+
+        if (result) {
+            print(result);
+        }
+
+        input.value = "";
+
+        savedInput = "";
+
+        scrollBottom();
     }
 
     else if (event.key === "ArrowUp") {
 
         event.preventDefault();
 
+        if (historyIndex === history.length) {
+            savedInput = input.value;
+        }
+
         if (historyIndex > 0) {
 
             historyIndex--;
 
-            input.value = commandHistory[historyIndex];
+            input.value = history[historyIndex];
         }
-
-        hideSuggestions();
     }
 
     else if (event.key === "ArrowDown") {
 
         event.preventDefault();
 
-        if (historyIndex < commandHistory.length - 1) {
+        if (historyIndex < history.length - 1) {
 
             historyIndex++;
 
-            input.value = commandHistory[historyIndex];
+            input.value = history[historyIndex];
 
         } else {
 
-            historyIndex = commandHistory.length;
+            historyIndex = history.length;
 
-            input.value = "";
+            input.value = savedInput;
         }
-
-        hideSuggestions();
     }
 
     else if (event.key === "Tab") {
 
-        const value = input.value.trim().toLowerCase();
+        event.preventDefault();
 
-        const matches = commands.filter(command =>
-            command.startsWith(value)
-        );
-
-        if (value && matches.length > 0) {
-
-            event.preventDefault();
-
-            input.value = matches[0];
-
-            hideSuggestions();
-        }
+        autocomplete();
     }
 
-    else if (event.key === "Escape") {
+    else if (
+        event.ctrlKey &&
+        event.key.toLowerCase() === "l"
+    ) {
 
-        hideSuggestions();
+        event.preventDefault();
+
+        outputArea.innerHTML = "";
+    }
+
+    else if (
+        event.ctrlKey &&
+        event.key.toLowerCase() === "c"
+    ) {
+
+        event.preventDefault();
+
+        printCommand(input.value + "^C");
+
+        input.value = "";
+
+        historyIndex = history.length;
     }
 });
 
 
-/* =========================================
-   TERMINAL BOOT ANIMATION
-========================================= */
+/* ==========================================
+   LESS PAGER KEYBOARD HANDLING
+========================================== */
 
-const bootMessages = [
-    "Initializing Sadik's Portfolio Terminal...",
-    "Loading professional profile...",
-    "Loading work experience...",
-    "Loading technical skills...",
-    "Loading projects and achievements...",
-    "Portfolio terminal ready."
-];
+document.addEventListener("keydown", function(event) {
 
-const welcomeMessage = `
-╔════════════════════════════════════════════╗
-       WELCOME TO MY PORTFOLIO
-╚════════════════════════════════════════════╝
-
-Name     : Sadik Mehmood Pathan
-Role     : Infrastructure Engineer
-Location : Pune, Maharashtra, India
-
-Specialization:
-Linux | Cloud | Virtualization | Automation
-
-============================================
-
-Explore my professional journey!
-
-Type 'help' or click a command below.
-
-============================================
-`;
-
-function delay(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-}
-
-async function startTerminal() {
-
-    input.disabled = true;
-
-    const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    for (const message of bootMessages) {
-
-        addOutput(message, "muted");
-
-        if (!reduceMotion) {
-            await delay(300);
-        }
+    if (pager.style.display !== "flex") {
+        return;
     }
 
-    addOutput(welcomeMessage);
+    if (
+        event.key === "q" ||
+        event.key === "Escape"
+    ) {
 
-    addOutput(getHelp());
+        event.preventDefault();
 
-    booting = false;
+        pager.style.display = "none";
 
-    input.disabled = false;
+        input.focus();
+    }
+
+    else if (event.key === "ArrowDown") {
+
+        event.preventDefault();
+
+        pagerContent.scrollTop += 30;
+    }
+
+    else if (event.key === "ArrowUp") {
+
+        event.preventDefault();
+
+        pagerContent.scrollTop -= 30;
+    }
+
+    else if (event.key === "PageDown" ||
+             event.key === " ") {
+
+        event.preventDefault();
+
+        pagerContent.scrollTop += pagerContent.clientHeight;
+    }
+
+    else if (event.key === "PageUp") {
+
+        event.preventDefault();
+
+        pagerContent.scrollTop -= pagerContent.clientHeight;
+    }
+});
+
+
+/* ==========================================
+   TERMINAL FOCUS
+========================================== */
+
+terminalBody.addEventListener("click", function(event) {
+
+    if (pager.style.display === "flex") {
+        return;
+    }
+
+    if (window.getSelection().toString()) {
+        return;
+    }
 
     input.focus();
-
-    scrollToBottom();
-}
+});
 
 
-/* =========================================
-   INITIALIZE
-========================================= */
+/* ==========================================
+   INITIALIZATION
+========================================== */
 
-createShortcuts();
+updatePrompt();
 
-startTerminal();
+input.focus();
 
 </script>
 
